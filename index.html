@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSCE station practice</title>
+<meta name="claude:search" content="OSCE practice guide for medical students. Browse 12 body-system stations with likely diseases, history questions, examinations and tests, search diseases, draw a random case and practise with a 15-minute timer and checklist.">
+<style>
+:root{color-scheme:light;--bg:#fff8d9;--card:#fff;--ink:#2b2162;--mute:#5d5490;--line:#d9d0ff;--acc:#c4166a;--on:#fff;--bell:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#211a4a;--card:#2f2766;--ink:#fff7e6;--mute:#cfc6ff;--line:#53479c;--acc:#ff8cc6;--on:#2a0a1c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#211a4a;--card:#2f2766;--ink:#fff7e6;--mute:#cfc6ff;--line:#53479c;--acc:#ff8cc6;--on:#2a0a1c}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1rem}h1{font-size:2rem;margin:.5rem 0}h2{font-size:1.25rem;margin:2rem 0 .5rem}
+p{margin:.4rem 0}.m{color:var(--mute)}
+button,input{font:inherit;border-radius:6px;border:1px solid var(--line);padding:.5rem .8rem;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+input[type=search]{width:100%}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:.5rem 0;padding:.7rem 1rem}summary{cursor:pointer;font-weight:600}
+.timer{background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:1rem}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.4rem}.map button{text-align:left}
+.map small{display:block;color:var(--mute)}
+#sim{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:1rem;margin-top:.8rem}
+.b{border-radius:12px;padding:.5rem .8rem;margin:.4rem 0;max-width:90%;width:fit-content}.me{background:var(--acc);color:var(--on);margin-left:auto}.pt{background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}#clock{font-weight:700;float:right;font-variant-numeric:tabular-nums}
+.done{background:var(--bell);color:#12343b;border-radius:6px;padding:0 .4rem}
+body{font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif}
+h1{background:linear-gradient(120deg,#ff5fa2,#ffb13d);color:#2b0b2e;border-radius:24px;padding:1.2rem}
+h1::after{content:" 🩺"}h2::before{content:"🌈 "}
+button{border-radius:999px;border-width:2px;font-weight:600}button:hover{border-color:var(--acc)}
+.map button{border:0;border-radius:18px;padding:.8rem 1rem;color:#24154a;background:#ffd6e8}
+.map button:nth-child(5n+2){background:#c9ecff}.map button:nth-child(5n+3){background:#d4f7c5}.map button:nth-child(5n+4){background:#ffe58a}.map button:nth-child(5n){background:#e4d6ff}
+.map button:hover{outline:3px solid var(--acc)}.map small{color:#6b2a00;font-size:1.1rem}
+#sim,details{border-radius:18px}
+</style></head><body><main>
+<h1>OSCE station practice</h1>
+<p class="m">For Indonesian medical students preparing for the clinical OSCE (UKMPPD style): 12 body systems, about 15 minutes per station.</p>
+
+<h2>Kasus kelas (SL IPM I.3)</h2>
+<div class="map" id="kmap"></div>
+<h2>Latihan tambahan</h2>
+<p id="stats"></p>
+<div class="row"><button class="p" id="rand">Kasus acak</button><button id="wipe">Hapus progres</button></div>
+<div class="map" id="map"></div>
+<div id="sim" hidden></div>
+<h2>Stations and diseases</h2>
+<p class="m">Common high-yield cases, not a complete or official list. Any can change, so check your faculty’s current blueprint.</p>
+<input type="search" id="q" placeholder="Search a disease or symptom, e.g. asthma" aria-label="Search">
+<div id="list"></div>
+
+<h2>Flow for every station</h2>
+<details open><summary>History (anamnesis)</summary><p>Greet, introduce yourself, confirm identity, get consent. Chief complaint, then onset, location, duration, quality, severity, what makes it better or worse, associated symptoms. Past illness, family history, drugs, allergies, habits, work and social history.</p></details>
+<details><summary>Physical examination</summary><p>Wash hands, explain, get consent. General state, consciousness, vital signs, then the focused system exam: inspection, palpation, percussion, auscultation (abdomen: auscultate before palpating). Say your findings aloud.</p></details>
+<details><summary>Tests, diagnosis and management</summary><p>Request only relevant tests and interpret them. State the working diagnosis and two differentials. Give non-drug and drug treatment; write a complete prescription if asked. Know when to stabilise and refer.</p></details>
+<details><summary>Communication and professionalism</summary><p>Plain language, empathy, check understanding, explain warning signs and follow-up, ask for questions, close politely. Keep the patient safe and covered.</p></details>
+<h2>Exam day</h2>
+<p>Read the instruction twice and do only what it asks. Keep an eye on time: roughly 4 minutes history, 4 exam, 2 tests, 5 diagnosis, treatment and education. Bring your stethoscope and white coat, and follow your centre’s list.</p>
+</main><script>
+// system, diseases, history focus, exam, tests
+const S=[
+["Neurology","Tension headache; migraine; BPPV; Bell’s palsy; febrile seizure; stroke (refer); epilepsy; meningitis (refer)","Onset, triggers, weakness, seizure, fever, trauma","GCS, cranial nerves, motor, sensory, reflexes, meningeal signs, Dix–Hallpike","Glucose, CT head, lumbar puncture when indicated"],
+["Psychiatry","Insomnia; generalised anxiety; panic disorder; depression; schizophrenia; somatoform disorder; substance use","Stressors, sleep, mood, hallucinations, function, suicide risk","Mental status examination","Rule out organic causes; use DSM or PPDGJ criteria"],
+["Eye and ENT","Conjunctivitis; hordeolum; refractive error; dry eye; otitis externa; acute otitis media; rhinitis; epistaxis; tonsillitis; cerumen","Pain, vision or hearing loss, discharge, allergy, trauma","Visual acuity, anterior segment, otoscopy, rhinoscopy, tuning fork","Fluorescein, pinhole, swab"],
+["Respiratory","Asthma; pneumonia; pulmonary TB; acute bronchitis; influenza; COPD; pneumothorax (refer); pleural effusion","Cough, sputum, blood, dyspnoea, night sweats, smoking, contacts","Respiratory rate, SpO2, full chest exam","Chest X-ray, TB rapid molecular test, spirometry, blood count"],
+["Cardiovascular","Hypertension; angina; acute coronary syndrome (stabilise, refer); heart failure; atrial fibrillation; cardiogenic shock","Chest pain character, exertion, orthopnoea, oedema, risk factors","BP, pulse, JVP, apex beat, heart sounds, oedema","ECG, troponin, chest X-ray, lipids"],
+["Gastrointestinal and liver","Gastritis; GERD; acute gastroenteritis; typhoid; hepatitis A; dysentery; worm infections; haemorrhoids; appendicitis (refer); cholecystitis","Pain site, vomiting, stool, jaundice, food, hydration","Hydration status, abdominal exam, special signs, rectal exam","Blood count, stool test, liver tests, serology, ultrasound"],
+["Kidney and urinary","Urinary tract infection; pyelonephritis; urethritis; urinary stone; BPH; phimosis; nephrotic syndrome","Dysuria, frequency, flank pain, blood, discharge, stream","Flank tenderness, suprapubic, genital, rectal exam","Urinalysis, culture, creatinine, ultrasound"],
+["Reproductive and obstetrics","Normal pregnancy (antenatal care); vaginitis; gonorrhoea; mastitis; anaemia in pregnancy; pre-eclampsia; abortion; contraception counselling","Last period, obstetric history, bleeding, discharge, sexual history","Leopold manoeuvres, speculum, bimanual, breast exam","Pregnancy test, urine protein, Hb, swab, ultrasound"],
+["Endocrine and metabolic","Type 2 diabetes; hypoglycaemia; dyslipidaemia; hyperuricaemia and gout; obesity; thyrotoxicosis; goitre","Thirst, urination, weight change, palpitations, diet, activity","BMI, thyroid exam, foot and sensory exam","Fasting glucose, HbA1c, lipids, uric acid, TSH"],
+["Blood and immunology","Iron deficiency anaemia; dengue fever; malaria; anaphylaxis; leptospirosis; HIV without complications; SLE (refer)","Fever pattern, bleeding, travel, exposures, allergy","Pallor, petechiae, tourniquet test, nodes, liver and spleen","Blood count, smear, NS1 or IgM/IgG, ferritin, rapid tests"],
+["Musculoskeletal and trauma","Closed or open fracture; dislocation; osteoarthritis; rheumatoid arthritis; sprain; low back pain; wounds","Mechanism, pain, function, stiffness, numbness","Look, feel, move; distal pulse and sensation","X-ray (two views, two joints), ESR, rheumatoid factor"],
+["Skin","Scabies; tinea; pityriasis versicolor; candidiasis; impetigo; cellulitis; herpes zoster; varicella; contact and atopic dermatitis; acne; urticaria; leprosy","Itch, timing, spread, contacts, hygiene, new products","Morphology, distribution, sensation testing","KOH, Gram stain, Wood lamp, acid-fast smear"]];
+function list(){const q=document.getElementById("q").value.toLowerCase();document.getElementById("list").innerHTML=S.filter(s=>s.join(" ").toLowerCase().includes(q)).map(s=>`<details ${q?"open":""}><summary>${s[0]}</summary><p><b>Diseases:</b> ${s[1]}</p><p><b>Ask:</b> ${s[2]}</p><p><b>Examine:</b> ${s[3]}</p><p><b>Tests:</b> ${s[4]}</p></details>`).join("")||"<p>No match. Try a shorter word.</p>"}
+document.getElementById("q").oninput=list;list();
+// judul|keluhan|3 anamnesis (tanya~jawab)|3 pemeriksaan|tidak perlu|laporan benar|laporan salah|edukasi
+const R=[
+"Sakit kepala|Kepala saya sakit sejak pagi.|sifat nyeri~Seperti diikat, dua sisi;pencetus~Begadang dan tugas menumpuk;tanda bahaya~Tidak ada lemah, demam, atau muntah|keadaan umum dan tanda vital~Sadar, tanda vital normal;kekuatan otot dan refleks~Normal simetris;nyeri tekan kepala dan leher~Otot leher tegang|Auskultasi abdomen|Sadar, tanda vital dan kekuatan normal, otot leher tegang|Ada kelumpuhan satu sisi|Istirahat dan tidur cukup, kurangi tegang; segera ke dokter bila nyeri hebat mendadak, lemah, atau demam",
+"Sulit tidur|Sudah seminggu saya susah tidur.|pola tidur dan kopi~Tidur pukul 2, minum kopi malam;beban pikiran~Cemas menjelang ujian;suasana hati dan pikiran menyakiti diri~Masih bisa menikmati hobi, tidak ada pikiran itu|penampilan dan sikap~Rapi, kooperatif;bicara dan afek~Lancar, tampak cemas;tanda vital~Normal|Perkusi paru|Kooperatif, tampak cemas, tanda vital normal|Bicara kacau dan tidak sadar|Jadwal tidur teratur, kurangi kopi dan gawai; temui dokter bila berlanjut atau mengganggu",
+"Nyeri telinga|Telinga saya sakit.|onset~Dua hari, setelah berenang;keluar cairan atau penurunan dengar~Sedikit gatal, dengar normal;kebiasaan mengorek~Sering pakai cotton bud|inspeksi daun telinga~Tidak bengkak;tekan tragus~Nyeri;lihat liang telinga dengan senter~Kemerahan|Palpasi hati|Nyeri tekan tragus, liang telinga kemerahan|Daun telinga dan liang normal tanpa nyeri|Jangan mengorek, jaga telinga kering, periksa ke dokter",
+"Mata merah|Mata kanan saya merah.|onset dan kotoran mata~Sejak kemarin, ada belek;penglihatan dan nyeri~Tidak kabur, hanya mengganjal;kontak~Teman kos juga merah|inspeksi kelopak~Sedikit bengkak;inspeksi konjungtiva~Merah, ada sekret;tajam penglihatan~6/6 kedua mata|Tes refleks patela|Konjungtiva kanan merah bersekret, visus 6/6|Visus sangat menurun|Cuci tangan, jangan kucek atau berbagi handuk; ke dokter, segera bila nyeri atau kabur",
+"Jantung berdebar|Jantung saya berdebar.|onset dan pencetus~Setelah dua gelas kopi;nyeri dada, sesak, pingsan~Tidak ada;riwayat jantung~Tidak ada|keadaan umum~Sadar, tidak sesak;nadi radialis~96x/menit, teratur;auskultasi jantung~S1 S2 reguler, tanpa bising|Tes pendengaran|Nadi 96 teratur, bunyi jantung normal|Irama tidak teratur disertai bising|Kurangi kafein, istirahat; segera ke dokter bila nyeri dada, sesak, atau pingsan",
+"Nyeri ulu hati|Ulu hati saya perih.|hubungan dengan makan~Perih saat telat makan;muntah darah atau BAB hitam~Tidak ada;obat pereda nyeri~Jarang|keadaan umum~Sadar, tampak baik;auskultasi abdomen~Bising usus normal;palpasi abdomen~Nyeri tekan epigastrium|Perkusi jantung|Bising usus normal, nyeri tekan epigastrium|Perut tegang seperti papan|Makan teratur, kurangi pedas dan kopi; ke dokter bila menetap, BAB hitam, atau muntah darah",
+"Nyeri saat BAK|Perih kalau buang air kecil.|frekuensi dan warna urin~Sering, agak keruh;demam dan nyeri pinggang~Tidak ada;kebiasaan minum~Sedikit minum, sering menahan BAK|tanda vital~Normal;ketuk pinggang~Tidak nyeri;palpasi suprapubik~Nyeri ringan|Otoskopi|Tidak demam, nyeri ketok pinggang negatif, nyeri suprapubik ringan|Demam dan nyeri ketok pinggang|Banyak minum, jangan menahan BAK; periksa ke dokter untuk tes urin",
+"Nyeri haid|Perut bawah saya kram saat haid.|siklus dan haid terakhir~Teratur, hari pertama haid;derajat nyeri~Mengganggu, hilang dengan istirahat;perdarahan banyak atau keputihan~Tidak ada|keadaan umum~Tampak menahan nyeri;tanda vital~Normal;palpasi abdomen~Nyeri ringan perut bawah, lunak|Perkusi paru|Tanda vital normal, perut lunak, nyeri ringan perut bawah|Perut tegang dan tekanan darah turun|Kompres hangat, olahraga ringan; ke dokter bila makin berat atau perdarahan banyak",
+"Sering haus|Saya haus terus belakangan ini.|BAK dan berat badan~Sering BAK malam, berat turun;riwayat keluarga~Ayah kencing manis;pola makan~Banyak minuman manis|keadaan umum~Sadar, tampak baik;tanda vital~Normal;berat, tinggi, dan IMT~IMT 26|Tes garpu tala|Tanda vital normal, IMT 26|IMT kurang dan tidak sadar|Kurangi minuman manis, aktif bergerak; periksa gula darah ke dokter",
+"Demam dan lemas|Saya demam dan lemas.|hari demam~Hari ketiga, mendadak tinggi;perdarahan, nyeri perut, muntah~Tidak ada;lingkungan~Tetangga kena demam berdarah|keadaan umum~Sadar, lemas;suhu dan nadi~38,8°C, nadi 100;kulit dan akral~Hangat, tanpa bintik merah|Perkusi batas jantung|Sadar, suhu 38,8, nadi 100, akral hangat|Akral dingin dan tidak sadar|Banyak minum, hindari ibuprofen, segera ke dokter untuk tes darah; darurat bila perdarahan, nyeri perut, atau sangat lemas",
+"Pergelangan kaki|Pergelangan kaki saya terkilir.|kejadian~Terpelintir saat futsal;bisa menapak~Bisa berjalan pelan;kebas~Tidak ada|look~Bengkak di bawah mata kaki luar;feel dan nadi distal~Nyeri lunak, nadi teraba;move~Gerak terbatas karena nyeri|Auskultasi jantung|Bengkak sisi luar, nadi teraba, gerak terbatas nyeri|Tulang menonjol dan nadi hilang|Istirahat, kompres es, balut, tinggikan; periksa ke dokter terutama bila tak bisa menapak",
+"Gatal di kulit|Gatal sekali, terutama malam.|lokasi dan waktu~Sela jari, memberat malam;orang sekitar~Teman asrama juga;produk baru~Tidak ada|cahaya cukup dan sarung tangan~Sudah disiapkan;inspeksi lesi~Bintil kecil dan terowongan;sebaran~Sela jari dan pergelangan|Ukur lingkar perut|Papul dan terowongan di sela jari dan pergelangan|Kulit normal tanpa lesi|Periksa ke dokter bersama teman serumah, cuci pakaian dan seprai, jangan digaruk"];
+const G="Salam, perkenalan, konfirmasi identitas|Silakan, saya bersedia cerita|1;",P="Jelaskan pemeriksaan, minta izin, cuci tangan|Boleh, silakan|1;";
+const C=[],N=[];
+R.forEach((r,i)=>{const [t,o,a,e,x,l,s,d]=r.split("|"),f=(v,w)=>v.split(";").map(q=>{const [m,n]=q.split("~");return w+m+"|"+n+"|1"}).join(";");
+C[i]=["“"+o+"”",G+f(a,"Tanya ")+";"+P+f(e,"Periksa ")+";"+x+"|Tidak diperlukan|0",l+";"+s,d+";Tidak perlu apa-apa;Minum antibiotik sisa di rumah"];
+N[i]=["Kasus "+(i+6)+": "+t,"Anda mahasiswa kedokteran tingkat pertama. Seorang teman datang dan bercerita: "+o,"Eksplorasi masalah; lakukan pemeriksaan dasar terkait; laporkan hasil dan edukasi sederhana."]});
+// [nama, skenario, tugas]
+const K=[
+["Kasus 1: Tanda vital","Anda mahasiswa kedokteran tingkat pertama. Tetangga Anda (siswa SMA) bercerita tadi pagi pingsan saat upacara dan sekarang khawatir.","Eksplorasi masalah; periksa kondisi umum dan tanda vital; laporkan hasil dan edukasi."],
+["Kasus 2: Abdomen","Anda mahasiswa kedokteran tingkat pertama. Saudara Anda datang dari luar kota, mengeluh diare dengan nyeri perut di perjalanan.","Eksplorasi masalah; periksa kondisi umum dan abdomen; laporkan hasil dan edukasi."],
+["Kasus 3: Lokomotor","Anda mahasiswa kedokteran tingkat pertama. Teman SMA Anda bercerita kedua betisnya nyeri.","Eksplorasi masalah; pemeriksaan lokomotor dasar; laporkan hasil dan edukasi."],
+["Kasus 4: Vaskuler","Dokter jaga meminta Anda membantu memeriksa siswa SMA yang pingsan saat upacara, belum sarapan, tangan dan jari dingin berkeringat.","Sambung rasa dan eksplorasi; periksa kondisi umum, jantung dan vaskuler ekstremitas atas (TD 110/70, nadi 86, napas 16, suhu 36,8°C); laporkan dan edukasi."],
+["Kasus 5: Paru","Anda mahasiswa kedokteran tingkat pertama. Saudara Anda bercerita batuk sejak tadi malam.","Sambung rasa dan eksplorasi; periksa kondisi umum dan dada paru (tanpa tanda vital); laporkan hasil."]];
+K.forEach((k,i)=>N[12+i]=k);
+C.push(
+["“Tadi pagi saya pingsan waktu upacara. Saya takut.”",G+"Tanya kronologi|Berdiri lama kepanasan, pusing, gelap, lalu jatuh. Sadar kurang dari 1 menit|1;Tanya sarapan dan tidur|Belum sarapan, tidur larut|1;Tanya kejang, benturan, riwayat jantung|Tidak ada semua|1;"+P+"Nilai keadaan umum dan kesadaran|Tampak baik, sadar penuh|1;Ukur tekanan darah|110/70 mmHg|1;Hitung nadi|80x/menit, teratur|1;Hitung napas|18x/menit|1;Ukur suhu|36,6°C|1;Perkusi abdomen|Tidak diperlukan|0","Keadaan umum baik, sadar penuh, tanda vital dalam batas normal;Ada hipertensi;Ada demam tinggi","Sarapan, cukup minum dan tidur; bila pusing segera duduk atau berbaring; ke dokter bila berulang;Tidak perlu apa-apa;Minum obat penambah tekanan darah sendiri"],
+["“Saya diare dan perut saya sakit selama di jalan.”",G+"Tanya frekuensi dan bentuk BAB|5 kali, cair, tanpa darah atau lendir|1;Tanya sifat nyeri|Melilit di sekitar pusar|1;Tanya makanan, muntah, demam|Makan di pinggir jalan, mual, tidak demam|1;Tanya minum dan BAK|Haus, BAK agak berkurang|1;"+P+"Nilai keadaan umum dan tanda dehidrasi|Sadar, tampak haus, turgor kembali cepat|1;Inspeksi abdomen|Datar, tidak ada bekas luka|1;Auskultasi bising usus|Meningkat|1;Perkusi abdomen|Timpani|1;Palpasi ringan lalu dalam|Nyeri ringan sekitar pusar, tanpa defans|1;Periksa refleks patela|Tidak diperlukan|0","Sadar, bising usus meningkat, timpani, nyeri ringan periumbilikal tanpa defans;Perut keras seperti papan;Tidak ada bising usus","Minum oralit sesuai kemasan, makan seperti biasa, cuci tangan; ke dokter bila BAB berdarah, muntah terus, lemas atau demam;Puasa dan kurangi minum;Langsung minum antibiotik"],
+["“Kedua betis saya nyeri.”",G+"Tanya onset dan sifat nyeri|Sejak kemarin, pegal, memberat saat berjalan|1;Tanya aktivitas sebelumnya|Lari jauh 2 hari lalu tanpa pemanasan|1;Tanya trauma, bengkak, kebas, demam|Tidak ada|1;"+P+"Look: gaya jalan dan betis|Jalan agak pelan, tidak bengkak atau merah, simetris|1;Feel: suhu, nyeri tekan, nadi distal|Hangat sama, nyeri tekan ringan otot betis, nadi teraba|1;Move: gerak aktif dan pasif pergelangan kaki dan lutut|Rentang gerak penuh, nyeri ringan saat dorsofleksi|1;Periksa kekuatan otot|5/5 kedua sisi|1;Auskultasi paru|Tidak diperlukan|0","Tidak bengkak, nyeri tekan otot betis bilateral, gerak penuh, kekuatan 5/5;Ada tanda patah tulang;Ada kelumpuhan","Istirahat relatif, peregangan ringan, pemanasan sebelum olahraga; ke dokter bila bengkak satu sisi, urin gelap, atau tidak membaik;Lari lebih jauh besok;Pijat keras sekuatnya"],
+["“Saya pingsan saat upacara. Tangan saya dingin dan berkeringat.”",G+"Tanya kronologi dan pemicu|Berdiri lama, pusing, gelap, lalu jatuh sebentar|1;Tanya makan dan minum|Belum sarapan|1;Tanya nyeri dada, berdebar, riwayat keluarga|Tidak ada|1;"+P+"Nilai keadaan umum|Sadar penuh, agak pucat|1;Inspeksi dan palpasi iktus kordis|Teraba di sela iga 5 garis midklavikula kiri|1;Perkusi batas jantung|Normal|1;Auskultasi jantung|S1 S2 reguler, tanpa bising|1;Palpasi nadi radialis dan brakialis|Teratur, kuat, simetris|1;Waktu pengisian kapiler|Kurang dari 2 detik, akral dingin lembap|1;Palpasi hati|Tidak diperlukan|0","Sadar, TD 110/70, nadi 86, napas 16, suhu 36,8; jantung normal, nadi simetris, CRT < 2 detik, akral dingin;Ada bising jantung;Nadi tidak teraba","Makan dan minum dulu, sarapan sebelum upacara, duduk bila pusing, laporkan ke dokter jaga; periksa lagi bila berulang;Lanjut berdiri di lapangan;Olahraga berat sekarang"],
+["“Saya batuk sejak tadi malam.”",G+"Tanya sifat batuk dan dahak|Kering, sesekali dahak bening, tanpa darah|1;Tanya sesak, nyeri dada, demam, pilek|Pilek ringan, tidak sesak atau demam|1;Tanya pencetus, asma, rokok, kontak|Kehujanan kemarin, tidak ada asma|1;"+P+"Nilai keadaan umum|Sadar, tidak tampak sesak|1;Inspeksi dada|Bentuk dan gerak simetris, tanpa retraksi|1;Palpasi dan fremitus|Simetris|1;Perkusi paru|Sonor kedua lapang paru|1;Auskultasi paru|Vesikuler, tanpa ronki atau mengi|1;Ukur tanda vital|Tidak diminta di soal|0","Tidak sesak, gerak dan fremitus simetris, sonor, vesikuler tanpa suara tambahan;Ada mengi di kedua paru;Perkusi pekak","Cukup minum dan istirahat, tutup mulut saat batuk; ke dokter bila sesak, demam, batuk darah atau lama;Minum antibiotik sisa;Abaikan walau sesak"]);
+const $=i=>document.getElementById(i);
+let best={};try{best=JSON.parse(localStorage.getItem("osce2"))||Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem("osce"))||{}).filter(x=>x[0]>11))}catch(e){}
+let k,asked,left,t,order;
+const save=()=>{try{localStorage.setItem("osce2",JSON.stringify(best))}catch(e){}};
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function map(){const n=Object.entries(best).reduce((a,[i,v])=>a+(i<12?v:0),0);
+$("kmap").innerHTML=K.map((c,i)=>`<button data-i="${i+12}">${c[0]}<small>${stars(best[i+12]||0)}</small></button>`).join("");
+$("stats").textContent=`${n} dari 36 bintang latihan tambahan.`;
+$("map").innerHTML=N.slice(0,12).map((s,i)=>`<button data-i="${i}">${s[0]}<small>${stars(best[i]||0)}</small></button>`).join("")}
+const say=(x,c)=>{const d=document.createElement("div");d.className="b "+c;d.textContent=x;$("log").append(d)};
+function buttons(list,fn){$("acts").innerHTML="";list.forEach(([label,v])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>fn(v,b);$("acts").append(b)})}
+function start(i){clearInterval(t);k=i;asked=[];left=300;
+const q=C[i][1].split(";").map(x=>x.split("|"));
+$("sim").hidden=false;$("sim").innerHTML=`<span id="clock">5:00</span><b>${N[i][0]}</b><p>${N[i][1]}</p><p class="m">Tugas: ${N[i][2]}</p><div id="log" aria-live="polite"></div><p id="hint" class="m">Pilih pertanyaan dan pemeriksaan secara berurutan. Yang tidak perlu mengurangi nilai.</p><div class="row" id="acts"></div><button class="p" id="next">Laporkan hasil</button>`;
+say(C[i][0],"pt");
+$("next").textContent="Laporkan hasil";
+buttons(q.map(x=>[x[0],x]),(x,b)=>{b.remove();asked.push(x);say(x[0],"me");say(x[1],"pt")});
+let score=0;
+$("next").onclick=()=>{const keys=q.filter(x=>x[2]=="1");score=Math.max(0,Math.round(50*asked.filter(x=>x[2]=="1").length/keys.length)-10*asked.filter(x=>x[2]=="0").length);
+const missed=keys.filter(x=>!asked.includes(x)).map(x=>x[0]);$("next").hidden=true;
+choose("Pilih laporan yang benar",C[i][2],30,d=>choose("Pilih edukasi yang tepat",C[i][3],20,m=>end(score+d+m,missed)))};
+const end_=Date.now()+300000;t=setInterval(()=>{left=Math.max(0,Math.ceil((end_-Date.now())/1000));$("clock").textContent=(left/60|0)+":"+String(left%60).padStart(2,"0");if(!left){clearInterval(t);$("clock").className="done";$("hint").textContent="Waktu habis. Selesaikan sekarang."}},250);
+$("sim").scrollIntoView({behavior:"smooth"})}
+function choose(title,str,pts,done){$("hint").textContent=title;const o=str.split(";");
+buttons(mix(o).map(x=>[x,x]),x=>{const ok=x==o[0];say(x,"me");say(ok?"Benar.":"Kurang tepat. Jawabannya: "+o[0],"pt");done(ok?pts:0)})}
+function end(total,missed){clearInterval(t);const n=total>=85?3:total>=65?2:total>=40?1:0;best[k]=Math.max(best[k]||0,n);save();map();
+$("hint").textContent=`${stars(n)} ${total}/100. ${missed.length?"Terlewat: "+missed.join(", ")+".":"Semua langkah penting sudah dilakukan."}`;
+buttons([["Ulangi",k],["Kasus berikutnya",k<12?(k+1)%12:12+(k-11)%5]],start)}
+$("kmap").onclick=$("map").onclick=e=>{const b=e.target.closest("button");if(b)start(+b.dataset.i)};
+$("rand").onclick=()=>start(Math.random()*17|0);
+let armed=0;$("wipe").onclick=()=>{if(!armed){armed=1;$("wipe").textContent="Ketuk lagi untuk menghapus";return}best={};save();map();armed=0;$("wipe").textContent="Hapus progres"};
+map();
+</script></body></html>
